@@ -17,30 +17,28 @@ public static class Core
 
         var humanlikeModFactionNum = 0;
 
-        foreach (var f in from faction in DefDatabase<FactionDef>.AllDefs
-                 where
-                     faction.modContentPack is { PackageId: not null }
-                     && !faction.modContentPack.PackageId.Contains("ludeon")
-                     && !faction.modContentPack.PackageId.Contains("ogliss.alienvspredator")
-                     && !faction.modContentPack.PackageId.Contains("Kompadt.Warhammer.Dryad")
-                 select faction)
+        foreach (var groupMaker in DefDatabase<FactionDef>.AllDefs.Where(faction =>
+                         faction.modContentPack is { PackageId: not null } &&
+                         !faction.modContentPack.PackageId.Contains("ludeon") &&
+                         !faction.modContentPack.PackageId.Contains("ogliss.alienvspredator") &&
+                         !faction.modContentPack.PackageId.Contains("Kompadt.Warhammer.Dryad"))
+                     .Select(faction => faction.pawnGroupMakers))
         {
             try
             {
                 var isHumanlike = false;
-                if (f.pawnGroupMakers == null)
+                if (groupMaker == null)
                 {
                     continue;
                 }
 
-                foreach (var pawnGroupMaker in f.pawnGroupMakers)
+                foreach (var options in groupMaker.Select(pgm => pgm.options))
                 {
-                    var options = pawnGroupMaker.options;
-                    foreach (var pawnGenOption in options)
+                    foreach (var props in options.Select(pawnGenOption => pawnGenOption.kind.RaceProps))
                     {
-                        if (pawnGenOption.kind.RaceProps == null ||
-                            pawnGenOption.kind.RaceProps.intelligence == Intelligence.Humanlike ||
-                            pawnGenOption.kind.RaceProps.Humanlike)
+                        if (props == null ||
+                            props.intelligence == Intelligence.Humanlike ||
+                            props.Humanlike)
                         {
                             isHumanlike = true;
                         }
