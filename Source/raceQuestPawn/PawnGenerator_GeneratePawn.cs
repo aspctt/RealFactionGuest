@@ -108,6 +108,13 @@ public class PawnGenerator_GeneratePawn
                 return;
             }
 
+            // A modded kind was picked by its mod on purpose, so only replace kinds from the game and its DLCs
+            if (request.KindDef.modContentPack != null &&
+                !request.KindDef.modContentPack.PackageId.Contains("ludeon"))
+            {
+                return;
+            }
+
             // 팩션이 없거나 조난자 일때
             if (Rand.Value <= Core.VanillaRatio)
             {
