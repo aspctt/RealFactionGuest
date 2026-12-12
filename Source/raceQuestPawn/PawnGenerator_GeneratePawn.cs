@@ -65,7 +65,8 @@ public class PawnGenerator_GeneratePawn
                 {
                     foreach (var pawnGroupMaker in fd.pawnGroupMakers)
                     {
-                        var optionsplus = pawnGroupMaker.options;
+                        // Copied, since adding to the def's own list would make it grow with every pawn
+                        var optionsplus = new List<PawnGenOption>(pawnGroupMaker.options);
                         //miss traders.
                         optionsplus.AddRange(pawnGroupMaker.traders);
                         optionsplus.AddRange(pawnGroupMaker.guards);
@@ -141,7 +142,7 @@ public class PawnGenerator_GeneratePawn
 
                 foreach (var pawnGroupMaker in fd.pawnGroupMakers)
                 {
-                    var optionsplus = pawnGroupMaker.options;
+                    var optionsplus = new List<PawnGenOption>(pawnGroupMaker.options);
                     //miss traders.
                     optionsplus.AddRange(pawnGroupMaker.traders);
                     optionsplus.AddRange(pawnGroupMaker.guards);
