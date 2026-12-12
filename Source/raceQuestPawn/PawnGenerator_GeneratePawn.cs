@@ -47,6 +47,12 @@ public class PawnGenerator_GeneratePawn
                 return;
             }
 
+            // Newborns get their kind from a parent, replacing it could change their race
+            if (request.AllowedDevelopmentalStages.Newborn())
+            {
+                return;
+            }
+
             float combatPower;
             FactionDef fd;
             PawnKindDef p_make;
